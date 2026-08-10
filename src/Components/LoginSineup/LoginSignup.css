@@ -1,0 +1,435 @@
+@import url('https://fonts.googleapis.com/css2?family=Cantarell:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap');
+
+
+/* ================================
+   COLOR PALETTE
+================================ */
+
+:root {
+  --cream: #FFFAF2;
+  --warm-fog: #DDD3C9;
+
+  --soft-sage: #C2C395;
+  --sage: #818263;
+  --deep-olive: #575527;
+
+  --soft-pink: #ECC4C3;
+  --muted-rose: #B97D7B;
+
+  --warm-beige: #DCD4C1;
+
+  --text-main: #575527;
+  --text-secondary: #74745B;
+  --text-muted: #9A9785;
+}
+
+
+/* ================================
+   PAGE
+================================ */
+
+.page {
+  min-height: 100vh;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 10% 20%,
+      rgba(194, 195, 149, 0.25),
+      transparent 28%),
+    radial-gradient(circle at 90% 80%,
+      rgba(236, 196, 195, 0.28),
+      transparent 30%),
+    var(--cream);
+
+  font-family: 'Cantarell', sans-serif;
+}
+
+
+/* ================================
+   DECORATIVE ELEMENTS
+================================ */
+
+.leaf-decoration {
+  position: absolute;
+
+  font-size: 90px;
+
+  opacity: 0.12;
+
+  color: var(--sage);
+
+  pointer-events: none;
+}
+
+.leaf-one {
+  top: 7%;
+  left: 8%;
+
+  transform: rotate(-20deg);
+}
+
+.leaf-two {
+  bottom: 7%;
+  right: 9%;
+
+  color: var(--muted-rose);
+
+  transform: rotate(20deg);
+}
+
+
+/* ================================
+   MAIN CARD
+================================ */
+
+.container {
+  width: 430px;
+
+  padding: 45px 45px 32px;
+
+  background: rgba(255, 255, 255, 0.78);
+
+  border: 1px solid rgba(129, 130, 99, 0.15);
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 20px 60px rgba(87, 85, 39, 0.08);
+
+  backdrop-filter: blur(8px);
+
+  box-sizing: border-box;
+}
+
+
+/* ================================
+   HEADER
+================================ */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
+  margin-bottom: 38px;
+}
+
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  margin-bottom: 15px;
+
+  border-radius: 50%;
+
+  background: var(--soft-pink);
+
+  color: var(--deep-olive);
+
+  font-size: 21px;
+}
+
+
+.text {
+  color: var(--deep-olive);
+
+  font-family: 'DM Serif Display', serif;
+
+  font-size: 36px;
+
+  line-height: 1.2;
+
+  margin-bottom: 8px;
+}
+
+
+.subtitle {
+  max-width: 300px;
+
+  color: var(--text-secondary);
+
+  font-size: 15px;
+
+  line-height: 1.5;
+}
+
+
+.underline {
+  width: 45px;
+  height: 3px;
+
+  margin-top: 18px;
+
+  background: var(--muted-rose);
+
+  border-radius: 10px;
+}
+
+
+/* ================================
+   INPUTS
+================================ */
+
+.inputs {
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+
+  width: 100%;
+}
+
+
+.input {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  height: 56px;
+
+  padding: 0 17px;
+
+  box-sizing: border-box;
+
+  background: var(--cream);
+
+  border: 1px solid rgba(129, 130, 99, 0.20);
+
+  border-radius: 12px;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+
+.input:hover {
+  border-color: rgba(129, 130, 99, 0.35);
+}
+
+
+.input:focus-within {
+  background: #FFFFFF;
+
+  border-color: var(--sage);
+
+  box-shadow:
+    0 0 0 3px rgba(129, 130, 99, 0.10);
+}
+
+
+.input img {
+  width: 19px;
+  height: 19px;
+
+  margin-right: 13px;
+
+  opacity: 0.45;
+}
+
+
+.input input {
+  width: 100%;
+  height: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: var(--text-main);
+
+  font-family: 'Cantarell', sans-serif;
+
+  font-size: 15px;
+}
+
+
+.input input::placeholder {
+  color: var(--text-muted);
+}
+
+
+/* ================================
+   FORGOT PASSWORD
+================================ */
+
+.forgot-password {
+  margin-top: 18px;
+
+  text-align: center;
+
+  color: var(--text-secondary);
+
+  font-size: 14px;
+}
+
+
+.forgot-password span {
+  color: var(--muted-rose);
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+.forgot-password span:hover {
+  text-decoration: underline;
+}
+
+
+/* ================================
+   BUTTONS
+================================ */
+
+.submit-container {
+  display: flex;
+
+  gap: 13px;
+
+  width: 100%;
+
+  margin-top: 32px;
+}
+
+
+.submit {
+  flex: 1;
+
+  height: 50px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: var(--deep-olive);
+
+  color: var(--cream);
+
+  font-family: 'Cantarell', sans-serif;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.submit:hover {
+  background: var(--sage);
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 7px 18px rgba(87, 85, 39, 0.15);
+}
+
+
+.submit.inactive {
+  background: var(--warm-beige);
+
+  color: var(--text-secondary);
+}
+
+
+.submit.inactive:hover {
+  background: var(--warm-fog);
+
+  box-shadow: none;
+
+  transform: none;
+}
+
+
+/* ================================
+   BOTTOM TEXT
+================================ */
+
+.bottom-text {
+  margin-top: 25px;
+
+  text-align: center;
+
+  color: var(--text-muted);
+
+  font-size: 12px;
+
+  letter-spacing: 1.5px;
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 600px) {
+
+  .page {
+    padding: 25px;
+    box-sizing: border-box;
+  }
+
+  .container {
+    width: 100%;
+
+    padding: 38px 25px 28px;
+
+    border-radius: 20px;
+  }
+
+  .text {
+    font-size: 31px;
+  }
+
+  .leaf-decoration {
+    display: none;
+  }
+}
+
+
+/* ================================
+   MESSAGE BANNER
+================================ */
+
+.message-banner {
+  margin-top: 15px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.message-banner.success {
+  background: rgba(129, 130, 99, 0.15);
+  color: var(--deep-olive);
+  border: 1px solid var(--sage);
+}
+
+.message-banner.error {
+  background: rgba(236, 196, 195, 0.35);
+  color: #a03c3a;
+  border: 1px solid var(--muted-rose);
+}
