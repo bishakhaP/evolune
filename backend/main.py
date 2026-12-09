@@ -1,6 +1,8 @@
+import os
 import re
-from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi import Depends, FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.sessions import SessionMiddleware
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.orm import Session
 
@@ -8,20 +10,28 @@ import models
 from database import Base, engine, get_db
 from security import hash_password, verify_password
 
-# Automatically create tables in PostgreSQL if they do not exist
+# Creates tables that do not exist. Existing tables need migrations for new columns.
 Base.metadata.create_all(bind=engine)
 
 EMAIL_REGEX = r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
-
 app = FastAPI(title="Evolune API")
 
-# Allow CORS requests from React frontend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+)
+
+# Signed cookie session. Set a private SESSION_SECRET in backend/.env before deployment.
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=os.getenv("SESSION_SECRET", "evolune-local-development-secret-change-before-deploying"),
+    session_cookie="evolune_session",
+    max_age=60 * 60 * 24 * 14,
+    same_site="lax",
+    https_only=False,  # Local HTTP development; enable HTTPS-only in production.
 )
 
 
@@ -32,8 +42,8 @@ class SignupRequest(BaseModel):
 
     @field_validator("email")
     @classmethod
-    def validate_email(cls, v: str) -> str:
-        clean_email = v.strip().lower()
+    def validate_email(cls, value: str) -> str:
+        clean_email = value.strip().lower()
         if not re.match(EMAIL_REGEX, clean_email):
             raise ValueError("Please provide a valid email address.")
         return clean_email
@@ -45,11 +55,20 @@ class LoginRequest(BaseModel):
 
     @field_validator("email")
     @classmethod
-    def validate_email(cls, v: str) -> str:
-        clean_email = v.strip().lower()
+    def validate_email(cls, value: str) -> str:
+        clean_email = value.strip().lower()
         if not re.match(EMAIL_REGEX, clean_email):
             raise ValueError("Please provide a valid email address.")
         return clean_email
+
+
+def user_response(user: models.User):
+    return {
+        "id": user.id,
+        "name": user.name,
+        "email": user.email,
+        "initial_reflection_completed": user.initial_reflection_completed,
+    }
 
 
 @app.get("/")
@@ -58,49 +77,53 @@ def read_root():
 
 
 @app.post("/signup", status_code=status.HTTP_201_CREATED)
-def signup(request: SignupRequest, db: Session = Depends(get_db)):
+def signup(request: SignupRequest, http_request: Request, db: Session = Depends(get_db)):
     user_email = request.email
-
     existing_user = db.query(models.User).filter(models.User.email == user_email).first()
     if existing_user:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="An account with this email already exists."
-        )
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,
+                            detail="An account with this email already exists.")
 
     new_user = models.User(
         name=request.name.strip(),
         email=user_email,
-        password_hash=hash_password(request.password)
+        password_hash=hash_password(request.password),
+        initial_reflection_completed=False,
     )
     db.add(new_user)
     db.commit()
     db.refresh(new_user)
 
-    return {
-        "message": "User registered successfully!",
-        "user": {
-            "name": new_user.name,
-            "email": new_user.email,
-        }
-    }
+    # A new account is signed in immediately, then sent to its homepage.
+    http_request.session["user_id"] = new_user.id
+    return {"message": "User registered successfully!", "user": user_response(new_user)}
 
 
 @app.post("/login", status_code=status.HTTP_200_OK)
-def login(request: LoginRequest, db: Session = Depends(get_db)):
-    user_email = request.email
-
-    user = db.query(models.User).filter(models.User.email == user_email).first()
+def login(request: LoginRequest, http_request: Request, db: Session = Depends(get_db)):
+    user = db.query(models.User).filter(models.User.email == request.email).first()
     if not user or not verify_password(request.password, user.password_hash):
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid email or password."
-        )
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
+                            detail="Invalid email or password.")
 
-    return {
-        "message": "Login successful!",
-        "user": {
-            "name": user.name,
-            "email": user.email
-        }
-    }
+    http_request.session["user_id"] = user.id
+    return {"message": "Login successful!", "user": user_response(user)}
+
+
+@app.get("/me")
+def get_current_user(http_request: Request, db: Session = Depends(get_db)):
+    user_id = http_request.session.get("user_id")
+    if not user_id:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated.")
+
+    user = db.query(models.User).filter(models.User.id == user_id).first()
+    if not user:
+        http_request.session.clear()
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User account not found.")
+    return {"user": user_response(user)}
+
+
+@app.post("/logout")
+def logout(http_request: Request):
+    http_request.session.clear()
+    return {"message": "Logged out successfully."}

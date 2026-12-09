@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-from sqlalchemy import Column, DateTime, Integer, String
+from sqlalchemy import Boolean, Column, DateTime, Integer, String
 from database import Base
 
 
@@ -15,3 +15,4 @@ class User(Base):
         default=lambda: datetime.now(timezone.utc),
         nullable=False
     )
+    initial_reflection_completed = Column(Boolean, nullable=False, default=False, server_default="false")

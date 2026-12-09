@@ -1,38 +1,61 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Functional starter styles. Antigravity can refine the visual design later. */
+.app-shell { min-height: 100vh; display: flex; background: #fffbf4; color: #575527; }
+.sidebar { width: 250px; min-width: 250px; min-height: 100vh; padding: 34px 22px 24px; display: flex; flex-direction: column; background: #f3efe5; border-right: 1px solid #e5dfd2; }
+.sidebar-brand, .home-brand { color: #575527; text-decoration: none; font-family: 'DM Serif Display', Georgia, serif; font-size: 30px; }
+.sidebar-brand span, .home-brand span { color: #b97d7b; }
+.sidebar-caption, .home-eyebrow { font-size: 10px; letter-spacing: 2px; color: #89866e; }
+.sidebar-caption { margin: 42px 0 14px; }
+.sidebar-nav { display: grid; gap: 8px; }
+.sidebar-link { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; color: #77745e; text-decoration: none; transition: background .2s ease; }
+.sidebar-link:hover, .sidebar-link.active { background: #e5e3d2; color: #575527; }
+.sidebar-icon { width: 22px; text-align: center; font-size: 19px; }
+.sidebar-bottom { margin-top: auto; }
+.sidebar-user { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid #ded8ca; }
+.sidebar-avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #ecc4c3; color: #575527; }
+.sidebar-user-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar-logout, .sidebar-login { display: inline-block; border: 0; background: none; padding: 8px 0; color: #817f62; text-decoration: none; cursor: pointer; font: inherit; }
+.main-content { flex: 1; min-width: 0; padding: 42px clamp(24px, 6vw, 88px); }
+.home-page { max-width: 1050px; margin: 0 auto; }
+.home-header { text-align: center; margin-bottom: 54px; }
+.home-header .home-eyebrow { margin-bottom: 8px; }
+.home-welcome { max-width: 760px; margin: 0 auto 58px; text-align: center; }
+.home-greeting { color: #9a7773; font-size: 16px; }
+.home-welcome h1, .placeholder-page h1 { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(32px, 4vw, 48px); line-height: 1.18; font-weight: 400; color: #575527; }
+.home-intro { max-width: 610px; margin: 18px auto 0; line-height: 1.8; color: #77745e; }
+.home-features { margin: 0 auto; }
+.section-heading { text-align: center; margin-bottom: 24px; }
+.section-heading h2 { margin: 6px 0; font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 28px; }
+.feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.feature-card { display: flex; flex-direction: column; min-height: 190px; padding: 25px; border: 1px solid #e7e0d4; border-radius: 15px; background: rgba(255,255,255,.7); color: inherit; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.feature-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(87,85,39,.08); }
+.feature-card-icon { font-size: 25px; color: #b97d7b; margin-bottom: 14px; }
+.feature-card-title { font-family: 'DM Serif Display', Georgia, serif; font-size: 23px; }
+.feature-card-description { margin-top: 8px; color: #77745e; line-height: 1.6; font-size: 14px; }
+.feature-card-link { margin-top: auto; padding-top: 17px; font-size: 13px; color: #818263; }
+.gentle-note, .home-footer { text-align: center; color: #89866e; font-size: 13px; line-height: 1.7; }
+.gentle-note { margin: 24px auto; }
+.visitor-invitation { margin: 42px auto 0; text-align: center; }
+.visitor-invitation p { color: #77745e; }
+.visitor-auth-link, .back-home-link { display: inline-block; color: #575527; text-decoration: none; border-bottom: 1px solid #b97d7b; padding-bottom: 4px; }
+.home-footer { margin: 70px auto 20px; font-family: 'DM Serif Display', Georgia, serif; font-size: 17px; font-style: italic; }
+.placeholder-page { max-width: 720px; margin: 70px auto; }
+.placeholder-page h1 { margin-bottom: 8px; }
+.placeholder-page h2 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; color: #89866e; }
+.placeholder-page > p:not(.home-eyebrow) { color: #77745e; line-height: 1.8; }
+.placeholder-note { margin: 34px 0; font-style: italic; }
+.app-loading, .page-loading { padding: 60px; text-align: center; color: #77745e; }
+@media (max-width: 760px) {
+  .app-shell { display: block; }
+  .sidebar { width: 100%; min-width: 0; min-height: 0; padding: 15px 16px; border-right: 0; border-bottom: 1px solid #e5dfd2; }
+  .sidebar-brand { font-size: 25px; }
+  .sidebar-caption { display: none; }
+  .sidebar-nav { display: flex; overflow-x: auto; gap: 5px; margin-top: 12px; }
+  .sidebar-link { flex: 0 0 auto; padding: 9px 10px; font-size: 13px; }
+  .sidebar-icon { display: none; }
+  .sidebar-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  .sidebar-user { border: 0; padding: 4px 0; }
+  .main-content { padding: 30px 18px; }
+  .home-header { margin-bottom: 38px; }
+  .home-welcome { margin-bottom: 42px; }
+  .feature-grid { grid-template-columns: 1fr; }
 }
