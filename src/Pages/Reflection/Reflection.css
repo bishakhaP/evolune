@@ -1,0 +1,234 @@
+.reflection-page {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 56px 80px;
+    color: #3f4639;
+}
+
+/* Introduction */
+
+.reflection-intro {
+    max-width: 680px;
+    margin: 30px auto 110px;
+    text-align: center;
+}
+
+.reflection-eyebrow {
+    margin-bottom: 22px;
+    color: #89927a;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    font-weight: 600;
+}
+
+.reflection-intro h1 {
+    margin-bottom: 28px;
+    color: #424a3d;
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.reflection-intro p {
+    color: #74796d;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+.reflection-intro .reflection-reassurance {
+    color: #68745d;
+    font-style: italic;
+    margin-top: 24px;
+}
+
+.begin-reflection-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: #7d896d;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.begin-reflection-button:hover {
+    background: #68765b;
+    transform: translateY(-2px);
+}
+
+/* Reflection sections */
+
+.reflection-section {
+    margin-bottom: 72px;
+}
+
+.reflection-section h2,
+.add-question-area h2 {
+    margin-bottom: 34px;
+    color: #7b876d;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+/* Individual prompts */
+
+.reflection-prompt {
+    margin-bottom: 38px;
+}
+
+.prompt-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 14px;
+}
+
+.prompt-heading label {
+    color: #454b40;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+.remove-prompt-button {
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    color: #a4a899;
+    cursor: pointer;
+    font-size: 23px;
+    line-height: 1;
+    padding: 0 4px;
+    transition: color 0.2s ease;
+}
+
+.remove-prompt-button:hover {
+    color: #a56f69;
+}
+
+.reflection-prompt textarea {
+    display: block;
+    width: 100%;
+    min-height: 105px;
+    padding: 16px 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    outline: none;
+    background: #f3f3ed;
+    color: #454b40;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.8;
+    resize: vertical;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.reflection-prompt textarea::placeholder {
+    color: #a3a697;
+}
+
+.reflection-prompt textarea:focus {
+    border-color: #aab39c;
+    background: #f7f7f2;
+}
+
+/* Add a custom question */
+
+.add-question-area {
+    margin-top: 30px;
+    padding-top: 35px;
+    border-top: 1px solid #e6e7df;
+}
+
+.add-question-area h2 {
+    margin-bottom: 10px;
+}
+
+.add-question-area p {
+    margin-bottom: 20px;
+    color: #858a7e;
+    font-size: 14px;
+}
+
+.add-question-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.add-question-controls input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 16px;
+    border: 1px solid #e1e3d9;
+    border-radius: 9px;
+    outline: none;
+    background: #f8f8f4;
+    color: #454b40;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.add-question-controls input:focus {
+    border-color: #aab39c;
+}
+
+.add-question-controls input::placeholder {
+    color: #a3a697;
+}
+
+.add-question-controls button {
+    padding: 13px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #7d896d;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+}
+
+.add-question-controls button:hover {
+    background: #68765b;
+}
+
+/* Smaller screens */
+
+@media (max-width: 700px) {
+    .reflection-page {
+        padding: 30px 22px 60px;
+    }
+
+    .reflection-intro {
+        margin-top: 20px;
+        margin-bottom: 75px;
+    }
+
+    .reflection-intro h1 {
+        font-size: 34px;
+    }
+
+    .reflection-section h2,
+    .add-question-area h2 {
+        font-size: 22px;
+    }
+
+    .add-question-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .add-question-controls button {
+        align-self: flex-start;
+    }
+}

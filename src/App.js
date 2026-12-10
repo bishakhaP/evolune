@@ -13,6 +13,7 @@ import LoginSignup from './Components/LoginSignup/LoginSignup';
 import Sidebar from './Components/Sidebar/Sidebar';
 import Home from './Pages/Home/Home';
 import FeaturePage from './Pages/FeaturePage/FeaturePage';
+import Reflection from './Pages/Reflection/Reflection';
 import { API_BASE_URL } from './config';
 
 //used to know if the user is authorized or not
@@ -101,7 +102,7 @@ function AppRoutes() {
         } />
 
         <Route element={<ProtectedRoute user={user} loading={loading} />}>
-          <Route path="/reflection" element={<FeaturePage type="reflection" />} />
+          <Route path="/reflection" element={<Reflection />} />
           <Route path="/goals" element={<FeaturePage type="goals" />} />
           <Route path="/habits" element={<FeaturePage type="habits" />} />
           <Route path="/daily-check-in" element={<FeaturePage type="daily-check-in" />} />

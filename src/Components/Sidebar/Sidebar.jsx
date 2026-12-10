@@ -19,7 +19,7 @@ function Sidebar({ user, onLogout }) {
       <p className="sidebar-caption">YOUR PERSONAL SPACE</p>
       <nav className="sidebar-nav" aria-label="Main navigation">
 
-        //for every object we create one NavLink
+        {/*for every object we create one NavLink*/}
         {navigation.map((item) => (
           <NavLink key={item.path} to={item.path} end={item.end}
             className={({ isActive }) => `sidebar-link${isActive ? ' active' : ''}`}>
