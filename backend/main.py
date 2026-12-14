@@ -34,7 +34,7 @@ app.add_middleware(
     https_only=False,  # Local HTTP development; enable HTTPS-only in production.
 )
 
-
+# These classes define what kind of data fastapi excepts to receive from backend
 class SignupRequest(BaseModel):
     name: str = Field(..., min_length=1, max_length=50)
     email: str
@@ -61,6 +61,16 @@ class LoginRequest(BaseModel):
             raise ValueError("Please provide a valid email address.")
         return clean_email
 
+
+class ReflectionPrompt(BaseModel):
+    id: int
+    section: str
+    text: str
+    answer: str
+
+# It means prompts should be a list containing ReflectionPrompt objects.
+class ReflectionRequest(BaseModel):
+    prompts: list[ReflectionPrompt]
 
 def user_response(user: models.User):
     return {
@@ -127,3 +137,83 @@ def get_current_user(http_request: Request, db: Session = Depends(get_db)):
 def logout(http_request: Request):
     http_request.session.clear()
     return {"message": "Logged out successfully."}
+
+
+@app.get("/reflection")
+def get_reflection(
+    http_request: Request,
+    db: Session = Depends(get_db)
+):
+    user_id = http_request.session.get("user_id")
+
+    if not user_id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not authenticated."
+        )
+
+    reflection = db.query(models.Reflection).filter(
+        models.Reflection.user_id == user_id
+    ).first()
+
+    if not reflection:
+        return {"prompts": None}
+
+    return {"prompts": reflection.prompts}
+
+
+@app.post("/reflection")
+def save_reflection(
+    request: ReflectionRequest,
+    http_request: Request,
+    db: Session = Depends(get_db)
+):
+    user_id = http_request.session.get("user_id")
+
+    if not user_id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not authenticated."
+        )
+
+    # Convert the Pydantic objects into dictionaries
+    prompts_data = [
+        prompt.model_dump() for prompt in request.prompts
+    ]
+
+    # Check whether this user already has a reflection
+    reflection = db.query(models.Reflection).filter(
+        models.Reflection.user_id == user_id
+    ).first()
+
+    if reflection:
+        # Update the existing reflection
+        reflection.prompts = prompts_data
+    else:
+        # Create a new reflection
+        reflection = models.Reflection(
+            user_id=user_id,
+            prompts=prompts_data
+        )
+        db.add(reflection)
+
+    # Mark the user's initial reflection as completed
+    user = db.query(models.User).filter(
+        models.User.id == user_id
+    ).first()
+
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User account not found."
+        )
+
+    user.initial_reflection_completed = True
+
+    db.commit()
+
+    return {
+        "message": "Reflection saved successfully!",
+        "initial_reflection_completed": True
+    }
+

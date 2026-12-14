@@ -232,3 +232,46 @@
         align-self: flex-start;
     }
 }
+
+
+.reflection-loading {
+    padding: 60px;
+    text-align: center;
+    color: #74796d;
+}
+
+.save-reflection-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #e6e7df;
+}
+
+.save-reflection-area button {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 30px;
+    background: #7d896d;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.save-reflection-area button:hover {
+    background: #68765b;
+}
+
+.save-reflection-area button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.save-reflection-area p {
+    color: #68765b;
+    font-size: 14px;
+    text-align: center;
+}

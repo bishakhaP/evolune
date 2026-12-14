@@ -1,5 +1,5 @@
-
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../../config';
 import './Reflection.css';
 
 // The four sections and their initial prompts
@@ -42,11 +42,44 @@ const sections = [
     'Looking ahead',
 ];
 
-function Reflection() {
+function Reflection({ onReflectionSaved }) {
     //stores the current list of prompts
     const [prompts, setPrompts] = useState(initialPrompts);
     const [newQuestion, setNewQuestion] = useState('');
     const [nextQuestionId, setNextQuestionId] = useState(23);
+    const [isLoading, setIsLoading] = useState(true);
+    const [isSaving, setIsSaving] = useState(false);
+    const [saveMessage, setSaveMessage] = useState('');
+
+
+
+    useEffect(() => {
+        const loadReflection = async () => {
+            try {
+                const response = await fetch(`${API_BASE_URL}/reflection`, {
+                    credentials: 'include',
+                    // credentials tells browser to use session cookie
+                });
+
+                if (!response.ok) {
+                    throw new Error('Could not load your reflection.');
+                }
+
+                const data = await response.json();
+
+                if (data.prompts !== null) {
+                    setPrompts(data.prompts);
+                }
+            } catch (error) {
+                console.error('Reflection loading failed:', error);
+                setSaveMessage('Could not load your saved reflection.');
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        loadReflection();
+    }, []);
 
     // Update the answer of one particular question, everything is same
     const handleAnswerChange = (id, newAnswer) => {
@@ -89,6 +122,47 @@ function Reflection() {
         setNextQuestionId(nextQuestionId + 1);
     };
 
+
+
+    const handleSaveReflection = async () => {
+        setIsSaving(true);
+        setSaveMessage('');
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/reflection`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                credentials: 'include',
+                body: JSON.stringify({
+                    prompts: prompts,
+                }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || 'Could not save your reflection.');
+            }
+
+            setSaveMessage('Your reflection has been saved!');
+
+            if (onReflectionSaved) {
+                onReflectionSaved();
+            }
+
+        } catch (error) {
+            console.error('Reflection saving failed:', error);
+            setSaveMessage(error.message);
+        } finally {
+            setIsSaving(false);
+        }
+    };
+
+    if (isLoading) {
+        return <div className="reflection-loading">Opening your reflection...</div>;
+    }
     return (
         <div className="reflection-page">
 
@@ -229,7 +303,17 @@ function Reflection() {
                         </button>
                     </div>
                 </div>
+                <div className="save-reflection-area">
+                    <button
+                        type="button"
+                        onClick={handleSaveReflection}
+                        disabled={isSaving}
+                    >
+                        {isSaving ? 'Saving...' : 'Save Reflection'}
+                    </button>
 
+                    {saveMessage && <p>{saveMessage}</p>}
+                </div>
             </section>
         </div>
     );

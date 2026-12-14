@@ -93,6 +93,14 @@ function AppRoutes() {
     }
   };
 
+  const handleReflectionSaved = () => {
+    setUser((currentUser) =>
+      currentUser
+        ? { ...currentUser, initial_reflection_completed: true }
+        : currentUser
+    );
+  };
+
   return (
     <Routes>
       <Route element={<AppLayout user={user} onLogout={handleLogout} />}>
@@ -102,7 +110,10 @@ function AppRoutes() {
         } />
 
         <Route element={<ProtectedRoute user={user} loading={loading} />}>
-          <Route path="/reflection" element={<Reflection />} />
+          <Route
+            path="/reflection"
+            element={<Reflection onReflectionSaved={handleReflectionSaved} />}
+          />
           <Route path="/goals" element={<FeaturePage type="goals" />} />
           <Route path="/habits" element={<FeaturePage type="habits" />} />
           <Route path="/daily-check-in" element={<FeaturePage type="daily-check-in" />} />
