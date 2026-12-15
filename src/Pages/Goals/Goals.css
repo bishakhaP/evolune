@@ -1,0 +1,259 @@
+.goals-page {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 55px 56px 80px;
+    color: #3f4639;
+}
+
+/* Page introduction */
+
+.goals-intro {
+    max-width: 680px;
+    margin: 20px 0 65px;
+}
+
+.goals-eyebrow {
+    margin-bottom: 18px;
+    color: #89927a;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    font-weight: 600;
+}
+
+.goals-intro h1,
+.goals-area-header h1 {
+    margin-bottom: 18px;
+    color: #424a3d;
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.goals-intro>p:last-child,
+.goals-area-header>p:last-child {
+    max-width: 620px;
+    color: #74796d;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* Life area headings */
+
+.life-areas-heading {
+    margin-bottom: 28px;
+}
+
+.life-areas-heading h2,
+.area-goals-heading h2 {
+    margin-bottom: 8px;
+    color: #586348;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.life-areas-heading p,
+.area-goals-heading p {
+    color: #858a7e;
+    font-size: 14px;
+}
+
+/* Life area grid */
+
+.life-areas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.life-area-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 215px;
+    padding: 25px;
+    border: 1px solid #e8e7df;
+    border-radius: 14px;
+    background: #fbfaf6;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.life-area-card:hover {
+    transform: translateY(-4px);
+    border-color: #cbd2bf;
+    box-shadow: 0 8px 24px rgba(67, 75, 57, 0.07);
+}
+
+.life-area-icon,
+.goals-area-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.life-area-title {
+    margin-bottom: 9px;
+    color: #424a3d;
+    font-family: Georgia, serif;
+    font-size: 20px;
+}
+
+.life-area-description {
+    color: #7c8175;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.life-area-link {
+    margin-top: auto;
+    padding-top: 20px;
+    color: #78856a;
+    font-size: 13px;
+}
+
+/* Decorative colour themes */
+
+.sage {
+    background: #e9efe3;
+    color: #657b59;
+}
+
+.rose {
+    background: #f3e9e2;
+    color: #a77b68;
+}
+
+.lavender {
+    background: #eee9f2;
+    color: #857395;
+}
+
+.peach {
+    background: #f5ede0;
+    color: #a48a5f;
+}
+
+.blue {
+    background: #e6eeee;
+    color: #648483;
+}
+
+.pink {
+    background: #f2e9eb;
+    color: #a77c88;
+}
+
+/* Expanded life-area view */
+
+.goals-back-button {
+    margin-bottom: 55px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #78856a;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.goals-back-button:hover {
+    color: #536147;
+}
+
+.goals-area-header {
+    max-width: 680px;
+    margin-bottom: 70px;
+}
+
+.goals-area-icon {
+    margin-bottom: 25px;
+    width: 55px;
+    height: 55px;
+    font-size: 27px;
+}
+
+.goals-area-header .goals-eyebrow {
+    margin-bottom: 12px;
+}
+
+/* Goals empty state */
+
+.area-goals-section {
+    padding-top: 30px;
+    border-top: 1px solid #e6e7df;
+}
+
+.area-goals-heading {
+    margin-bottom: 30px;
+}
+
+.goals-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 250px;
+    padding: 35px;
+    border: 1px dashed #d9ddd1;
+    border-radius: 14px;
+    background: #f8f8f3;
+    text-align: center;
+}
+
+.empty-state-decoration {
+    margin-bottom: 15px;
+    color: #96a287;
+    font-size: 30px;
+}
+
+.goals-empty-state h3 {
+    margin-bottom: 10px;
+    color: #586348;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.goals-empty-state p {
+    max-width: 390px;
+    color: #858a7e;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Responsive layout */
+
+@media (max-width: 700px) {
+    .goals-page {
+        padding: 35px 22px 60px;
+    }
+
+    .goals-intro h1,
+    .goals-area-header h1 {
+        font-size: 34px;
+    }
+
+    .life-areas-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .life-area-card {
+        min-height: 190px;
+    }
+
+    .goals-back-button {
+        margin-bottom: 40px;
+    }
+}

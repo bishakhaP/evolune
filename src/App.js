@@ -14,6 +14,7 @@ import Sidebar from './Components/Sidebar/Sidebar';
 import Home from './Pages/Home/Home';
 import FeaturePage from './Pages/FeaturePage/FeaturePage';
 import Reflection from './Pages/Reflection/Reflection';
+import Goals from './Pages/Goals/Goals';
 import { API_BASE_URL } from './config';
 
 //used to know if the user is authorized or not
@@ -114,7 +115,7 @@ function AppRoutes() {
             path="/reflection"
             element={<Reflection onReflectionSaved={handleReflectionSaved} />}
           />
-          <Route path="/goals" element={<FeaturePage type="goals" />} />
+          <Route path="/goals" element={<Goals />} />
           <Route path="/habits" element={<FeaturePage type="habits" />} />
           <Route path="/daily-check-in" element={<FeaturePage type="daily-check-in" />} />
         </Route>
