@@ -72,12 +72,32 @@ class ReflectionPrompt(BaseModel):
 class ReflectionRequest(BaseModel):
     prompts: list[ReflectionPrompt]
 
+class GoalRequest(BaseModel):
+    life_area: str = Field(..., min_length=1, max_length=50)
+    title: str = Field(..., min_length=1, max_length=150)
+    description: str
+    why_it_matters: str
+    action_plan: str
+
 def user_response(user: models.User):
     return {
         "id": user.id,
         "name": user.name,
         "email": user.email,
         "initial_reflection_completed": user.initial_reflection_completed,
+    }
+
+# goal is a sqlalchemy object so we need to only send relevant info to send it to the react frontend.
+def goal_response(goal: models.Goal):
+    return {
+        "id": goal.id,
+        "life_area": goal.life_area,
+        "title": goal.title,
+        "description": goal.description,
+        "why_it_matters": goal.why_it_matters,
+        "action_plan": goal.action_plan,
+        "created_at": goal.created_at,
+        "updated_at": goal.updated_at,
     }
 
 
@@ -111,11 +131,12 @@ def signup(request: SignupRequest, http_request: Request, db: Session = Depends(
 
 @app.post("/login", status_code=status.HTTP_200_OK)
 def login(request: LoginRequest, http_request: Request, db: Session = Depends(get_db)):
+    # Checks if user exists in the database or not
     user = db.query(models.User).filter(models.User.email == request.email).first()
     if not user or not verify_password(request.password, user.password_hash):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
                             detail="Invalid email or password.")
-
+# provides a session to a logined user
     http_request.session["user_id"] = user.id
     return {"message": "Login successful!", "user": user_response(user)}
 
@@ -217,3 +238,129 @@ def save_reflection(
         "initial_reflection_completed": True
     }
 
+# retrieve a goal
+@app.get("/goals")
+def get_goals(
+    life_area: str,
+    http_request: Request,
+    db: Session = Depends(get_db)
+):
+    user_id = http_request.session.get("user_id")
+
+    if not user_id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not authenticated."
+        )
+
+    goals = db.query(models.Goal).filter(
+        models.Goal.user_id == user_id,
+        models.Goal.life_area == life_area
+    ).order_by(models.Goal.created_at.desc()).all()
+
+    return [goal_response(goal) for goal in goals]
+
+# creating a new goal
+@app.post("/goals", status_code=status.HTTP_201_CREATED)
+def create_goal(
+    request: GoalRequest,
+    http_request: Request,
+    db: Session = Depends(get_db)
+):
+    user_id = http_request.session.get("user_id")
+
+    if not user_id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not authenticated."
+        )
+
+    new_goal = models.Goal(
+        user_id=user_id,
+        life_area=request.life_area,
+        title=request.title.strip(),
+        description=request.description.strip(),
+        why_it_matters=request.why_it_matters.strip(),
+        action_plan=request.action_plan.strip()
+    )
+
+    db.add(new_goal)
+    db.commit()
+    db.refresh(new_goal)
+
+    return {
+        "message": "Goal created successfully!",
+        "goal": goal_response(new_goal)
+    }
+
+# updating a goal with goal_id
+@app.put("/goals/{goal_id}")
+def update_goal(
+    goal_id: int,
+    request: GoalRequest,
+    http_request: Request,
+    db: Session = Depends(get_db)
+):
+    user_id = http_request.session.get("user_id")
+
+    if not user_id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not authenticated."
+        )
+
+    goal = db.query(models.Goal).filter(
+        models.Goal.id == goal_id,
+        models.Goal.user_id == user_id
+    ).first()
+
+    if not goal:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Goal not found."
+        )
+
+    goal.life_area = request.life_area
+    goal.title = request.title.strip()
+    goal.description = request.description.strip()
+    goal.why_it_matters = request.why_it_matters.strip()
+    goal.action_plan = request.action_plan.strip()
+
+    db.commit()
+    db.refresh(goal)
+
+    return {
+        "message": "Goal updated successfully!",
+        "goal": goal_response(goal)
+    }
+
+# delete operation of one goal with goal_id
+@app.delete("/goals/{goal_id}")
+def delete_goal(
+    goal_id: int,
+    http_request: Request,
+    db: Session = Depends(get_db)
+):
+    user_id = http_request.session.get("user_id")
+
+    if not user_id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not authenticated."
+        )
+
+    goal = db.query(models.Goal).filter(
+        models.Goal.id == goal_id,
+        models.Goal.user_id == user_id
+    ).first()
+
+    if not goal:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Goal not found."
+        )
+
+    db.delete(goal)
+    db.commit()
+
+    return {"message": "Goal deleted successfully!"}

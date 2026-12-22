@@ -1,93 +1,178 @@
 .goals-page {
+    position: relative;
     width: 100%;
-    max-width: 1050px;
+    max-width: 1020px;
     margin: 0 auto;
-    padding: 55px 56px 80px;
-    color: #3f4639;
+    padding: 8px 48px 72px;
+    color: #494c3c;
+}
+
+/* Subtle botanical corner accent */
+
+.goals-corner {
+    position: absolute;
+    top: 4px;
+    right: 12px;
+    width: 104px;
+    height: 104px;
+    pointer-events: none;
+    fill: none;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.36;
+}
+
+.goals-corner-sage {
+    stroke: #8c9574;
+}
+
+.goals-corner-rose {
+    stroke: #d9a6a1;
 }
 
 /* Page introduction */
 
 .goals-intro {
-    max-width: 680px;
-    margin: 20px 0 65px;
+    max-width: 640px;
+    margin: 12px 0 32px;
 }
 
 .goals-eyebrow {
-    margin-bottom: 18px;
-    color: #89927a;
-    font-size: 12px;
-    letter-spacing: 2.5px;
+    margin: 0 0 14px;
+    color: #8c8976;
+    font-size: 11.5px;
+    letter-spacing: 2.3px;
     font-weight: 600;
 }
 
 .goals-intro h1,
 .goals-area-header h1 {
-    margin-bottom: 18px;
-    color: #424a3d;
+    margin: 0 0 14px;
+    color: #4d513b;
     font-family: Georgia, serif;
-    font-size: 42px;
+    font-size: 40px;
     font-weight: 400;
-    line-height: 1.25;
+    line-height: 1.22;
 }
 
 .goals-intro>p:last-child,
 .goals-area-header>p:last-child {
-    max-width: 620px;
-    color: #74796d;
+    margin: 0;
+    max-width: 600px;
+    color: #6b6e5b;
     font-size: 15px;
-    line-height: 1.9;
+    line-height: 1.8;
+}
+
+.goals-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 32px;
+    color: #d9a6a1;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.goals-divider::before,
+.goals-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(217, 166, 161, 0.32);
 }
 
 /* Life area headings */
 
 .life-areas-heading {
-    margin-bottom: 28px;
+    margin-bottom: 22px;
 }
 
 .life-areas-heading h2,
 .area-goals-heading h2 {
-    margin-bottom: 8px;
-    color: #586348;
+    margin: 0 0 6px;
+    color: #5d6344;
     font-family: Georgia, serif;
     font-size: 25px;
     font-weight: 400;
 }
 
-.life-areas-heading p,
 .area-goals-heading p {
-    color: #858a7e;
+    margin: 0;
+    color: #797b68;
     font-size: 14px;
 }
 
-/* Life area grid */
+/* Life area grid — flat, soft pastel surfaces */
 
 .life-areas-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    gap: 18px;
 }
 
 .life-area-card {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    min-height: 215px;
-    padding: 25px;
-    border: 1px solid #e8e7df;
+    min-height: 188px;
+    padding: 24px 26px;
+    border: none;
     border-radius: 14px;
-    background: #fbfaf6;
+    background: #f5f1eb;
     color: inherit;
     text-align: left;
     cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease,
-        border-color 0.2s ease;
+    transition: background 0.2s ease;
 }
 
-.life-area-card:hover {
-    transform: translateY(-4px);
-    border-color: #cbd2bf;
-    box-shadow: 0 8px 24px rgba(67, 75, 57, 0.07);
+.life-area-card--sage {
+    background: rgba(220, 225, 208, 0.48);
+}
+
+.life-area-card--sage:hover {
+    background: rgba(220, 225, 208, 0.68);
+}
+
+.life-area-card--rose {
+    background: rgba(243, 227, 226, 0.6);
+}
+
+.life-area-card--rose:hover {
+    background: rgba(243, 227, 226, 0.82);
+}
+
+.life-area-card--lavender {
+    background: rgba(235, 228, 240, 0.56);
+}
+
+.life-area-card--lavender:hover {
+    background: rgba(235, 228, 240, 0.78);
+}
+
+.life-area-card--peach {
+    background: rgba(233, 220, 203, 0.52);
+}
+
+.life-area-card--peach:hover {
+    background: rgba(233, 220, 203, 0.72);
+}
+
+.life-area-card--blue {
+    background: rgba(223, 232, 230, 0.56);
+}
+
+.life-area-card--blue:hover {
+    background: rgba(223, 232, 230, 0.78);
+}
+
+.life-area-card--pink {
+    background: rgba(244, 229, 232, 0.58);
+}
+
+.life-area-card--pink:hover {
+    background: rgba(244, 229, 232, 0.8);
 }
 
 .life-area-icon,
@@ -95,165 +180,657 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 45px;
-    height: 45px;
-    margin-bottom: 20px;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 16px;
     border-radius: 12px;
-    font-size: 23px;
+    font-size: 20px;
+    background: rgba(255, 252, 248, 0.75);
 }
 
 .life-area-title {
-    margin-bottom: 9px;
-    color: #424a3d;
+    margin-bottom: 8px;
+    color: #45482f;
     font-family: Georgia, serif;
     font-size: 20px;
 }
 
 .life-area-description {
-    color: #7c8175;
-    font-size: 13px;
-    line-height: 1.7;
+    color: #696d59;
+    font-size: 13.5px;
+    line-height: 1.65;
 }
 
 .life-area-link {
     margin-top: auto;
-    padding-top: 20px;
-    color: #78856a;
+    padding-top: 16px;
+    color: #69704b;
     font-size: 13px;
+    font-weight: 500;
 }
 
-/* Decorative colour themes */
+/* Theme icon colours */
 
 .sage {
-    background: #e9efe3;
     color: #657b59;
 }
 
 .rose {
-    background: #f3e9e2;
     color: #a77b68;
 }
 
 .lavender {
-    background: #eee9f2;
     color: #857395;
 }
 
 .peach {
-    background: #f5ede0;
     color: #a48a5f;
 }
 
 .blue {
-    background: #e6eeee;
     color: #648483;
 }
 
 .pink {
-    background: #f2e9eb;
     color: #a77c88;
 }
 
-/* Expanded life-area view */
+/* Expanded life-area workspace — open on the page */
+
+.goals-page--area {
+    max-width: 900px;
+    padding-top: 14px;
+}
+
+.goals-page--sage .goals-back-button {
+    color: #657b59;
+}
+
+.goals-page--rose .goals-back-button {
+    color: #a4746a;
+}
+
+.goals-page--lavender .goals-back-button {
+    color: #7d6c8e;
+}
+
+.goals-page--peach .goals-back-button {
+    color: #977c56;
+}
+
+.goals-page--blue .goals-back-button {
+    color: #5b7b7a;
+}
+
+.goals-page--pink .goals-back-button {
+    color: #9f6f7b;
+}
+
+.goals-page--sage .goal-form-field input,
+.goals-page--sage .goal-form-field textarea {
+    background: rgba(220, 225, 208, 0.3);
+}
+
+.goals-page--rose .goal-form-field input,
+.goals-page--rose .goal-form-field textarea {
+    background: rgba(243, 227, 226, 0.38);
+}
+
+.goals-page--lavender .goal-form-field input,
+.goals-page--lavender .goal-form-field textarea {
+    background: rgba(235, 228, 240, 0.36);
+}
+
+.goals-page--peach .goal-form-field input,
+.goals-page--peach .goal-form-field textarea {
+    background: rgba(233, 220, 203, 0.34);
+}
+
+.goals-page--blue .goal-form-field input,
+.goals-page--blue .goal-form-field textarea {
+    background: rgba(223, 232, 230, 0.36);
+}
+
+.goals-page--pink .goal-form-field input,
+.goals-page--pink .goal-form-field textarea {
+    background: rgba(244, 229, 232, 0.38);
+}
 
 .goals-back-button {
-    margin-bottom: 55px;
+    margin-bottom: 26px;
     padding: 0;
     border: none;
     background: transparent;
-    color: #78856a;
+    color: #69704b;
     font-family: inherit;
     font-size: 14px;
     cursor: pointer;
+    transition: color 0.2s ease;
 }
 
 .goals-back-button:hover {
-    color: #536147;
+    color: #45482f;
 }
 
 .goals-area-header {
-    max-width: 680px;
-    margin-bottom: 70px;
+    padding: 0;
+    margin-bottom: 32px;
+    border: none;
+    background: transparent;
+}
+
+.goals-area-title-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.goals-area-header h1 {
+    margin: 0;
+    font-size: 34px;
 }
 
 .goals-area-icon {
-    margin-bottom: 25px;
-    width: 55px;
-    height: 55px;
-    font-size: 27px;
+    margin-bottom: 0;
+    width: 44px;
+    height: 44px;
+    font-size: 21px;
+    flex-shrink: 0;
+    background: rgba(244, 237, 234, 0.78);
 }
 
-.goals-area-header .goals-eyebrow {
-    margin-bottom: 12px;
+.goals-area-icon.sage {
+    background: rgba(220, 225, 208, 0.62);
 }
 
-/* Goals empty state */
+.goals-area-icon.rose {
+    background: rgba(243, 227, 226, 0.78);
+}
+
+.goals-area-icon.lavender {
+    background: rgba(235, 228, 240, 0.72);
+}
+
+.goals-area-icon.peach {
+    background: rgba(233, 220, 203, 0.68);
+}
+
+.goals-area-icon.blue {
+    background: rgba(223, 232, 230, 0.72);
+}
+
+.goals-area-icon.pink {
+    background: rgba(244, 229, 232, 0.76);
+}
+
+/* Goals section */
 
 .area-goals-section {
-    padding-top: 30px;
-    border-top: 1px solid #e6e7df;
+    padding-top: 26px;
+    border-top: 1px solid rgba(217, 166, 161, 0.28);
+}
+
+.goals-page--sage .area-goals-section {
+    border-top-color: rgba(129, 130, 99, 0.28);
+}
+
+.goals-page--rose .area-goals-section {
+    border-top-color: rgba(217, 166, 161, 0.45);
+}
+
+.goals-page--lavender .area-goals-section {
+    border-top-color: rgba(167, 152, 182, 0.38);
+}
+
+.goals-page--peach .area-goals-section {
+    border-top-color: rgba(196, 174, 146, 0.4);
+}
+
+.goals-page--blue .area-goals-section {
+    border-top-color: rgba(130, 156, 154, 0.36);
+}
+
+.goals-page--pink .area-goals-section {
+    border-top-color: rgba(209, 162, 172, 0.42);
+}
+
+.goals-page--sage .add-goal-button,
+.goals-page--sage .save-goal-button {
+    background: #657b59;
+}
+
+.goals-page--rose .add-goal-button,
+.goals-page--rose .save-goal-button {
+    background: #a4746a;
+}
+
+.goals-page--lavender .add-goal-button,
+.goals-page--lavender .save-goal-button {
+    background: #7d6c8e;
+}
+
+.goals-page--peach .add-goal-button,
+.goals-page--peach .save-goal-button {
+    background: #977c56;
+}
+
+.goals-page--blue .add-goal-button,
+.goals-page--blue .save-goal-button {
+    background: #5b7b7a;
+}
+
+.goals-page--pink .add-goal-button,
+.goals-page--pink .save-goal-button {
+    background: #9f6f7b;
+}
+
+.goals-page--sage .saved-goal-detail strong {
+    color: #657b59;
+}
+
+.goals-page--rose .saved-goal-detail strong {
+    color: #a4746a;
+}
+
+.goals-page--lavender .saved-goal-detail strong {
+    color: #7d6c8e;
+}
+
+.goals-page--peach .saved-goal-detail strong {
+    color: #977c56;
+}
+
+.goals-page--blue .saved-goal-detail strong {
+    color: #5b7b7a;
+}
+
+.goals-page--pink .saved-goal-detail strong {
+    color: #9f6f7b;
 }
 
 .area-goals-heading {
-    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
 }
+
+.add-goal-button,
+.save-goal-button {
+    padding: 11px 21px;
+    border: none;
+    border-radius: 25px;
+    background: #69704b;
+    color: #fffaf2;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.add-goal-button:hover,
+.save-goal-button:hover {
+    background: #585f3e;
+}
+
+.save-goal-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Goal form — integrated directly into the page */
+
+.goal-form {
+    margin: 12px 0 36px;
+    padding: 8px 0 32px;
+    border: none;
+    border-bottom: 1px solid rgba(217, 166, 161, 0.28);
+    background: transparent;
+}
+
+.goal-form-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.goal-form-close {
+    border: none;
+    background: transparent;
+    color: #9e9c8c;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+    transition: color 0.2s ease;
+}
+
+.goal-form-close:hover {
+    color: #b77b75;
+}
+
+.goal-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.goal-form-field {
+    margin-bottom: 24px;
+}
+
+.goal-form-field label {
+    display: block;
+    margin-bottom: 10px;
+    color: #494c3c;
+    font-family: Georgia, serif;
+    font-size: 17.5px;
+    font-weight: 400;
+}
+
+.goal-form-field input,
+.goal-form-field textarea {
+    display: block;
+    width: 100%;
+    padding: 14px 18px;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    background: rgba(244, 237, 234, 0.58);
+    color: #494c3c;
+    font-family: inherit;
+    font-size: 14.5px;
+    line-height: 1.8;
+    box-sizing: border-box;
+    transition: background 0.2s ease;
+}
+
+.goal-form-field textarea {
+    resize: vertical;
+    min-height: 98px;
+}
+
+.goal-form-field input:hover,
+.goal-form-field textarea:hover {
+    background: rgba(244, 237, 234, 0.78);
+}
+
+.goal-form-field input:focus,
+.goal-form-field textarea:focus {
+    background: rgba(255, 252, 248, 0.92);
+}
+
+.goal-form-field input::placeholder,
+.goal-form-field textarea::placeholder {
+    color: #a5a191;
+}
+
+.goal-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-top: 6px;
+}
+
+.cancel-goal-button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 25px;
+    background: transparent;
+    color: #6b6e5b;
+    font-family: inherit;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.cancel-goal-button:hover {
+    background: rgba(220, 225, 208, 0.35);
+}
+
+/* Saved goals — full-width open journal entries */
+
+.saved-goals-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.saved-goal-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 20px 0 24px;
+    border: none;
+    border-bottom: 1px solid rgba(105, 112, 75, 0.16);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.saved-goal-card--sage {
+    border-bottom-color: rgba(129, 130, 99, 0.28);
+}
+
+.saved-goal-card--rose {
+    border-bottom-color: rgba(217, 166, 161, 0.42);
+}
+
+.saved-goal-card--lavender {
+    border-bottom-color: rgba(167, 152, 182, 0.36);
+}
+
+.saved-goal-card--peach {
+    border-bottom-color: rgba(196, 174, 146, 0.38);
+}
+
+.saved-goal-card--blue {
+    border-bottom-color: rgba(130, 156, 154, 0.34);
+}
+
+.saved-goal-card--pink {
+    border-bottom-color: rgba(209, 162, 172, 0.4);
+}
+
+.saved-goal-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.saved-goal-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.saved-goal-marker {
+    font-size: 15px;
+    line-height: 1;
+    flex-shrink: 0;
+    opacity: 0.85;
+}
+
+.saved-goal-content h3 {
+    margin: 0;
+    color: #45482f;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.saved-goal-content>p,
+.saved-goal-detail p {
+    margin: 0;
+    color: #5f634f;
+    font-size: 14.5px;
+    line-height: 1.75;
+    white-space: pre-wrap;
+}
+
+.saved-goal-detail {
+    margin-top: 14px;
+}
+
+.saved-goal-detail strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #69704b;
+    font-size: 12.5px;
+    letter-spacing: 0.4px;
+    font-weight: 600;
+}
+
+.saved-goal-actions {
+    display: flex;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.area-goals-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+}
+
+.area-goals-footer .add-goal-button {
+    padding: 12px 26px;
+}
+
+.saved-goal-actions button {
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: #69704b;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.saved-goal-actions button:hover {
+    color: #45482f;
+}
+
+.saved-goal-actions button:last-child {
+    color: #b77b75;
+}
+
+.saved-goal-actions button:last-child:hover {
+    color: #8c514b;
+}
+
+/* Empty state */
 
 .goals-empty-state {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 250px;
-    padding: 35px;
-    border: 1px dashed #d9ddd1;
-    border-radius: 14px;
-    background: #f8f8f3;
+    padding: 56px 24px;
+    border: none;
+    background: transparent;
     text-align: center;
 }
 
 .empty-state-decoration {
-    margin-bottom: 15px;
-    color: #96a287;
-    font-size: 30px;
+    margin-bottom: 12px;
+    color: #d9a6a1;
+    font-size: 26px;
 }
 
 .goals-empty-state h3 {
-    margin-bottom: 10px;
-    color: #586348;
+    margin: 0 0 8px;
+    color: #5d6344;
     font-family: Georgia, serif;
     font-size: 22px;
     font-weight: 400;
 }
 
 .goals-empty-state p {
+    margin: 0;
     max-width: 390px;
-    color: #858a7e;
+    color: #797b68;
     font-size: 14px;
-    line-height: 1.8;
+    line-height: 1.75;
 }
 
-/* Responsive layout */
+.goals-empty-state .add-goal-button {
+    margin-top: 20px;
+}
+
+.goals-status-message {
+    padding: 28px 0;
+    color: #797b68;
+    font-size: 14px;
+}
+
+.goal-message {
+    margin-top: 14px;
+    font-size: 14px;
+}
+
+.goal-message.error {
+    color: #a56f69;
+}
+
+/* Responsive */
 
 @media (max-width: 700px) {
     .goals-page {
-        padding: 35px 22px 60px;
+        padding: 12px 18px 60px;
     }
 
-    .goals-intro h1,
+    .goals-corner {
+        display: none;
+    }
+
+    .goals-intro h1 {
+        font-size: 32px;
+    }
+
     .goals-area-header h1 {
-        font-size: 34px;
+        font-size: 26px;
     }
 
     .life-areas-grid {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 14px;
     }
 
     .life-area-card {
-        min-height: 190px;
+        min-height: 174px;
+        padding: 20px;
     }
 
     .goals-back-button {
-        margin-bottom: 40px;
+        margin-bottom: 14px;
+    }
+
+    .area-goals-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .goal-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .saved-goal-card {
+        flex-direction: column;
+    }
+
+    .saved-goal-actions {
+        align-self: flex-end;
+    }
+
+    .goal-form-actions {
+        flex-wrap: wrap;
     }
 }

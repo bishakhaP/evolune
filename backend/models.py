@@ -46,3 +46,38 @@ class Reflection(Base):
         onupdate=lambda: datetime.now(timezone.utc),
         nullable=False
     )
+
+
+
+# Stores individual goals belonging to users
+class Goal(Base):
+    __tablename__ = "goals"
+
+    id = Column(Integer, primary_key=True, index=True)
+# one user can have many goals
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True
+    )
+
+    life_area = Column(String(50), nullable=False)
+
+    title = Column(String(150), nullable=False)
+    description = Column(String, nullable=False)
+    why_it_matters = Column(String, nullable=False)
+    action_plan = Column(String, nullable=False)
+
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False
+    )
+
+    updated_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
+        nullable=False
+    )
