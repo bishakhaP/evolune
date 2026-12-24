@@ -1,6 +1,7 @@
 
 from datetime import datetime, timezone
 from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Integer, String, JSON
+from sqlalchemy.orm import relationship
 from database import Base
 
 
@@ -81,3 +82,27 @@ class Goal(Base):
         onupdate=lambda: datetime.now(timezone.utc),
         nullable=False
     )
+    habits = relationship(
+        "Habit",
+        back_populates="goal",
+        cascade="all, delete-orphan"
+    )
+# we added relationship so now Goal.habits lets us access all habits of that goal
+class Habit(Base):
+    __tablename__ = "habits"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    goal_id = Column(
+        Integer,
+        ForeignKey("goals.id"),
+        nullable=False,
+        index=True
+    )
+
+    name = Column(String(150), nullable=False)
+    description = Column(String, nullable=True)
+
+    goal = relationship("Goal", back_populates="habits")
+    # Habit.goal lets us access the goal of that habit
+    # We have a relationship between habits and goals

@@ -834,3 +834,205 @@
         flex-wrap: wrap;
     }
 }
+
+
+/* =========================================
+   HABITS — integrated goal form styling
+========================================= */
+
+.goal-habits-section {
+    margin-top: 12px;
+    padding-top: 10px;
+}
+
+.goal-habits-heading {
+    margin-bottom: 24px;
+}
+
+.goal-habits-heading h3 {
+    margin: 0 0 7px;
+    color: #37382d;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.goal-habits-heading p {
+    margin: 0;
+    color: #797b68;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Individual habit — no separate heavy card */
+
+.goal-habit-form-card {
+    padding: 18px 0 8px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(105, 112, 75, 0.16);
+    background: transparent;
+}
+
+.goal-habit-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.habit-number {
+    color: #69704b;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.goal-habit-form-header button {
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: #a77b75;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.goal-habit-form-header button:hover {
+    color: #874e48;
+}
+
+/* Use the same field styling as the rest of the form */
+
+.goal-habit-form-card .goal-form-field {
+    margin-bottom: 20px;
+}
+
+.goal-habit-form-card .goal-form-field label {
+    font-size: 16.5px;
+}
+
+.goal-habit-form-card .goal-form-field textarea {
+    min-height: 76px;
+}
+
+/* Add habit action */
+
+.add-habit-button {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 4px;
+    padding: 9px 0;
+    border: none;
+    background: transparent;
+    color: #69704b;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.add-habit-button:hover {
+    color: #45482f;
+}
+
+/* Habit names on saved goal cards */
+
+
+.saved-goal-habits {
+    margin-top: 16px;
+}
+
+.saved-goal-habits-divider {
+    width: 100%;
+    height: 1px;
+    margin-bottom: 15px;
+    background: rgba(105, 112, 75, 0.16);
+}
+
+.saved-goal-habits-label {
+    display: block;
+    margin-bottom: 11px;
+    color: #69704f;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.saved-goal-habit-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.saved-goal-habit-tags>span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border: 1px solid transparent;
+    border-radius: 30px;
+    color: #5f634f;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+/* Habit pill colours based on life area */
+
+.saved-goal-habit-pill.sage {
+    background: rgba(220, 225, 208, 0.42);
+    border-color: rgba(101, 123, 89, 0.16);
+}
+
+.saved-goal-habit-pill.peach {
+    background: rgba(233, 220, 203, 0.42);
+    border-color: rgba(164, 138, 95, 0.16);
+}
+
+.saved-goal-habit-pill.lavender {
+    background: rgba(235, 228, 240, 0.45);
+    border-color: rgba(133, 115, 149, 0.16);
+}
+
+.saved-goal-habit-pill.rose {
+    background: rgba(243, 227, 226, 0.48);
+    border-color: rgba(167, 123, 104, 0.16);
+}
+
+.saved-goal-habit-pill.blue {
+    background: rgba(223, 232, 230, 0.45);
+    border-color: rgba(100, 132, 131, 0.16);
+}
+
+.saved-goal-habit-pill.pink {
+    background: rgba(244, 229, 232, 0.46);
+    border-color: rgba(167, 124, 136, 0.16);
+}
+
+/* Habit icon */
+
+.habit-chip-icon {
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+
+
+.habit-chip-flower {
+    color: #829276;
+    font-size: 12px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+    .goal-habits-heading h3 {
+        font-size: 19px;
+    }
+
+    .goal-habit-form-card {
+        padding-top: 16px;
+    }
+}

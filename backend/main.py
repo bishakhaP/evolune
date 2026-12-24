@@ -72,12 +72,20 @@ class ReflectionPrompt(BaseModel):
 class ReflectionRequest(BaseModel):
     prompts: list[ReflectionPrompt]
 
+class HabitRequest(BaseModel):
+    id: int | None = None
+    name: str = Field(..., min_length=1, max_length=150)
+    description: str = ""
+
+
 class GoalRequest(BaseModel):
     life_area: str = Field(..., min_length=1, max_length=50)
     title: str = Field(..., min_length=1, max_length=150)
     description: str
     why_it_matters: str
     action_plan: str
+    habits: list[HabitRequest] = Field(default_factory=list)
+    # A goal can contain a list of habits and each habit must follow structure of defined in HabitRequest else that list is empty
 
 def user_response(user: models.User):
     return {
@@ -98,8 +106,17 @@ def goal_response(goal: models.Goal):
         "action_plan": goal.action_plan,
         "created_at": goal.created_at,
         "updated_at": goal.updated_at,
+        "habits": [
+            {
+                "id": habit.id,
+                "name": habit.name,
+                "description": habit.description or ""
+            }
+            for habit in goal.habits
+        ]
     }
-
+# goal.habits give all the habits associated with that goal
+# goal_response() converts the database relationship into a nested JSON structure that the frontend can understand.
 
 @app.get("/")
 def read_root():
@@ -284,6 +301,14 @@ def create_goal(
         action_plan=request.action_plan.strip()
     )
 
+    # Add the habits associated with this goal
+    for habit_data in request.habits:
+        new_habit = models.Habit(
+            name=habit_data.name.strip(),
+            description=habit_data.description.strip()
+        )
+        new_goal.habits.append(new_habit)
+
     db.add(new_goal)
     db.commit()
     db.refresh(new_goal)
@@ -325,6 +350,31 @@ def update_goal(
     goal.description = request.description.strip()
     goal.why_it_matters = request.why_it_matters.strip()
     goal.action_plan = request.action_plan.strip()
+
+    # Keep existing habits where possible, update their details,
+    # add new ones, and remove habits omitted from the request.
+    existing_habits = {
+        habit.id: habit for habit in goal.habits
+    }
+
+    updated_habits = []
+
+    for habit_data in request.habits:
+        # checks 2 things if this habit has an id and if that id beleongs to existing habit of this goal
+        if habit_data.id and habit_data.id in existing_habits:
+            habit = existing_habits[habit_data.id]
+            habit.name = habit_data.name.strip()
+            habit.description = habit_data.description.strip()
+        else:
+            # if habit doesnt have id then its a new habit so create new habit object
+            habit = models.Habit(
+                name=habit_data.name.strip(),
+                description=habit_data.description.strip()
+            )
+
+        updated_habits.append(habit)
+
+    goal.habits = updated_habits
 
     db.commit()
     db.refresh(goal)

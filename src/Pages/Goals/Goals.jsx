@@ -61,6 +61,7 @@ const emptyGoal = {
     description: '',
     why_it_matters: '',
     action_plan: '',
+    habits: [],
 };
 
 function Goals() {
@@ -130,6 +131,46 @@ function Goals() {
         });
     };
 
+    // Update a particular habit's name or description
+    const handleHabitChange = (index, event) => {
+        const { name, value } = event.target;
+
+        const updatedHabits = [...goalForm.habits];
+
+        updatedHabits[index] = {
+            ...updatedHabits[index],
+            [name]: value,
+        };
+
+        setGoalForm({
+            ...goalForm,
+            habits: updatedHabits,
+        });
+    };
+
+    // Add a new empty habit
+    const handleAddHabit = () => {
+        setGoalForm({
+            ...goalForm,
+            habits: [
+                ...goalForm.habits,
+                { name: '', description: '' },
+            ],
+        });
+    };
+
+    // Remove a habit from the form
+    const handleRemoveHabit = (index) => {
+        const updatedHabits = goalForm.habits.filter(
+            (_, habitIndex) => habitIndex !== index
+        );
+
+        setGoalForm({
+            ...goalForm,
+            habits: updatedHabits,
+        });
+    };
+
     // Open a fresh goal form
     const handleAddGoal = () => {
         setGoalForm(emptyGoal);
@@ -142,9 +183,10 @@ function Goals() {
     const handleEditGoal = (goal) => {
         setGoalForm({
             title: goal.title,
-            description: goal.description,
-            why_it_matters: goal.why_it_matters,
-            action_plan: goal.action_plan,
+            description: goal.description || '',
+            why_it_matters: goal.why_it_matters || '',
+            action_plan: goal.action_plan || '',
+            habits: goal.habits || [],
         });
 
         setEditingGoal(goal);
@@ -169,6 +211,14 @@ function Goals() {
             return;
         }
 
+        const hasInvalidHabit = goalForm.habits.some(
+            (habit) => !habit.name.trim()
+        );
+
+        if (hasInvalidHabit) {
+            setMessage('Please give every habit a name, or remove the empty habit.');
+            return;
+        }
         setIsSaving(true);
         setMessage('');
 
@@ -376,6 +426,80 @@ function Goals() {
                                 </div>
                             </div>
 
+
+
+                            {/* Habits supporting this goal */}
+                            <div className="goal-habits-section">
+
+                                <div className="goal-habits-heading">
+                                    <h3>Habits supporting this goal</h3>
+                                    <p>
+                                        Small actions that can help you move towards this goal.
+                                    </p>
+                                </div>
+
+                                {goalForm.habits.map((habit, index) => (
+                                    <div className="goal-habit-form-card" key={habit.id || index}>
+
+                                        <div className="goal-habit-form-header">
+                                            <span className="habit-number">
+                                                {String(index + 1).padStart(2, '0')}
+                                            </span>
+
+                                            <button
+                                                type="button"
+                                                onClick={() => handleRemoveHabit(index)}
+                                            >
+                                                Remove
+                                            </button>
+                                        </div>
+
+                                        <div className="goal-form-field">
+                                            <label htmlFor={`habit-name-${index}`}>
+                                                Habit name
+                                            </label>
+
+                                            <input
+                                                id={`habit-name-${index}`}
+                                                name="name"
+                                                value={habit.name}
+                                                onChange={(event) => handleHabitChange(index, event)}
+                                                placeholder="e.g. Read for 20 minutes"
+                                                maxLength={150}
+                                                required
+                                            />
+                                        </div>
+
+                                        <div className="goal-form-field">
+                                            <label htmlFor={`habit-description-${index}`}>
+                                                Description (optional)
+                                            </label>
+
+                                            <textarea
+                                                id={`habit-description-${index}`}
+                                                name="description"
+                                                value={habit.description || ''}
+                                                onChange={(event) => handleHabitChange(index, event)}
+                                                placeholder="Add a little more detail..."
+                                                rows="2"
+                                            />
+                                        </div>
+
+                                    </div>
+                                ))}
+
+                                <button
+                                    type="button"
+                                    className="add-habit-button"
+                                    onClick={handleAddHabit}
+                                >
+                                    + Add a habit
+                                </button>
+
+                            </div>
+
+
+
                             {message && (
                                 <p className="goal-message error">{message}</p>
                             )}
@@ -409,34 +533,56 @@ function Goals() {
                         <p className="goals-status-message">Loading your goals...</p>
                     )}
 
+
+
+
                     {/* Display saved goals */}
-                    {!isLoading && goals.length > 0 && (
+                    {!isLoading && goals.length > 0 && !showForm && (
                         <>
                             <div className="saved-goals-list">
                                 {goals.map((goal) => (
-                                    <article className={`saved-goal-card saved-goal-card--${selectedArea.theme}`} key={goal.id}>
+                                    <article
+                                        className={`saved-goal-card saved-goal-card--${selectedArea.theme}`}
+                                        key={goal.id}
+                                    >
                                         <div className="saved-goal-content">
+
                                             <div className="saved-goal-title-row">
-                                                <span className={`saved-goal-marker ${selectedArea.theme}`} aria-hidden="true">
-                                                    {selectedArea.icon}
-                                                </span>
+
+
                                                 <h3>{goal.title}</h3>
                                             </div>
-                                            <p>{goal.description || 'No description added.'}</p>
 
-                                            {goal.why_it_matters && (
-                                                <div className="saved-goal-detail">
-                                                    <strong>Why it matters</strong>
-                                                    <p>{goal.why_it_matters}</p>
+                                            <p>
+                                                {goal.description || 'No description added.'}
+                                            </p>
+                                            {/* only display habits if atleast one habit exixts this is our condition */}
+                                            {goal.habits?.length > 0 && (
+                                                <div className="saved-goal-habits">
+
+                                                    <div className="saved-goal-habits-divider" />
+
+                                                    <span className="saved-goal-habits-label">
+                                                        Habits I'm building
+                                                    </span>
+
+                                                    <div className="saved-goal-habit-tags">
+                                                        {goal.habits.map((habit) => (
+                                                            <span
+                                                                key={habit.id}
+                                                                className={`saved-goal-habit-pill ${selectedArea.theme}`}
+                                                            >
+                                                                <span className={`habit-chip-icon ${selectedArea.theme}`}>
+                                                                    {selectedArea.icon}
+                                                                </span>
+                                                                {habit.name}
+                                                            </span>
+                                                        ))}
+                                                    </div>
+
                                                 </div>
                                             )}
 
-                                            {goal.action_plan && (
-                                                <div className="saved-goal-detail">
-                                                    <strong>How I'll work towards it</strong>
-                                                    <p>{goal.action_plan}</p>
-                                                </div>
-                                            )}
                                         </div>
 
                                         <div className="saved-goal-actions">
@@ -444,7 +590,7 @@ function Goals() {
                                                 type="button"
                                                 onClick={() => handleEditGoal(goal)}
                                             >
-                                                Edit
+                                                View / Edit
                                             </button>
 
                                             <button
@@ -454,22 +600,22 @@ function Goals() {
                                                 Delete
                                             </button>
                                         </div>
+
                                     </article>
                                 ))}
                             </div>
 
-                            {!showForm && (
-                                <div className="area-goals-footer">
-                                    <button
-                                        className="add-goal-button"
-                                        onClick={handleAddGoal}
-                                    >
-                                        + Add a goal
-                                    </button>
-                                </div>
-                            )}
+                            <div className="area-goals-footer">
+                                <button
+                                    className="add-goal-button"
+                                    onClick={handleAddGoal}
+                                >
+                                    + Add a goal
+                                </button>
+                            </div>
                         </>
                     )}
+
 
                     {/* Empty state no goal present yet */}
                     {!isLoading && goals.length === 0 && !showForm && (
