@@ -34,7 +34,7 @@
 /* Page introduction */
 
 .goals-intro {
-    max-width: 640px;
+    max-width: 700px;
     margin: 12px 0 32px;
 }
 
@@ -59,7 +59,7 @@
 .goals-intro>p:last-child,
 .goals-area-header>p:last-child {
     margin: 0;
-    max-width: 600px;
+    max-width: 700px;
     color: #6b6e5b;
     font-size: 15px;
     line-height: 1.8;
@@ -267,32 +267,33 @@
 }
 
 .goals-page--sage .goal-form-field input,
-.goals-page--sage .goal-form-field textarea {
+.goals-page--sage .goal-form-field textarea,
+.goals-page--sage .goal-form-field select {
     background: rgba(220, 225, 208, 0.3);
 }
 
 .goals-page--rose .goal-form-field input,
-.goals-page--rose .goal-form-field textarea {
+.goals-page--rose .goal-form-field textarea .goals-page--rose .goal-form-field select {
     background: rgba(243, 227, 226, 0.38);
 }
 
 .goals-page--lavender .goal-form-field input,
-.goals-page--lavender .goal-form-field textarea {
+.goals-page--lavender .goal-form-field textarea .goals-page--lavender .goal-form-field select {
     background: rgba(235, 228, 240, 0.36);
 }
 
 .goals-page--peach .goal-form-field input,
-.goals-page--peach .goal-form-field textarea {
+.goals-page--peach .goal-form-field textarea .goals-page--peach .goal-form-field select {
     background: rgba(233, 220, 203, 0.34);
 }
 
 .goals-page--blue .goal-form-field input,
-.goals-page--blue .goal-form-field textarea {
+.goals-page--blue .goal-form-field textarea .goals-page--blue .goal-form-field select {
     background: rgba(223, 232, 230, 0.36);
 }
 
 .goals-page--pink .goal-form-field input,
-.goals-page--pink .goal-form-field textarea {
+.goals-page--pink .goal-form-field textarea .goals-page--pink .goal-form-field select {
     background: rgba(244, 229, 232, 0.38);
 }
 
@@ -533,7 +534,8 @@
 }
 
 .goal-form-field input,
-.goal-form-field textarea {
+.goal-form-field textarea,
+.goal-form-field select {
     display: block;
     width: 100%;
     padding: 14px 18px;
@@ -555,12 +557,14 @@
 }
 
 .goal-form-field input:hover,
-.goal-form-field textarea:hover {
+.goal-form-field textarea:hover,
+.goal-form-field select:hover {
     background: rgba(244, 237, 234, 0.78);
 }
 
 .goal-form-field input:focus,
-.goal-form-field textarea:focus {
+.goal-form-field textarea:focus,
+.goal-form-field select:focus {
     background: rgba(255, 252, 248, 0.92);
 }
 

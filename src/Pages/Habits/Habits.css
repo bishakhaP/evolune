@@ -1,0 +1,1110 @@
+.habits-page {
+    width: 100%;
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 8px 48px 72px;
+    color: #494c3c;
+}
+
+/* Introduction */
+
+.habits-intro {
+    max-width: 650px;
+    margin: 12px 0 32px;
+}
+
+.habits-eyebrow {
+    margin: 0 0 14px;
+    color: #8c8976;
+    font-size: 11.5px;
+    letter-spacing: 2.3px;
+    font-weight: 600;
+}
+
+.habits-intro h1 {
+    margin: 0 0 14px;
+    color: #4d513b;
+    font-family: Georgia, serif;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.habits-intro>p:last-child {
+    max-width: 600px;
+    margin: 0;
+    color: #6b6e5b;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Divider */
+
+.habits-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+    color: #d9a6a1;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.habits-divider::before,
+.habits-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(217, 166, 161, 0.32);
+}
+
+/* Habits section */
+
+.habits-section {
+    padding-top: 8px;
+}
+
+.habits-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.habits-section-heading h2 {
+    margin: 0 0 6px;
+    color: #5d6344;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.habits-section-heading p {
+    margin: 0;
+    color: #797b68;
+    font-size: 14px;
+}
+
+/* Buttons */
+
+.add-habit-page-button,
+.save-habit-button {
+    padding: 11px 21px;
+    border: none;
+    border-radius: 25px;
+    background: #69704b;
+    color: #fffaf2;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.add-habit-page-button:hover,
+.save-habit-button:hover {
+    background: #585f3e;
+}
+
+.save-habit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Form */
+
+.habit-page-form {
+    margin: 12px 0 36px;
+    padding: 8px 0 32px;
+    border-bottom: 1px solid rgba(217, 166, 161, 0.28);
+    background: transparent;
+}
+
+.habit-page-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.habit-page-form-header h3 {
+    margin: 0;
+    color: #5d6344;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.habit-page-form-header button {
+    padding: 2px 6px;
+    border: none;
+    background: transparent;
+    color: #9e9c8c;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.habit-page-field {
+    margin-bottom: 24px;
+}
+
+.habit-page-field label {
+    display: block;
+    margin-bottom: 10px;
+    color: #494c3c;
+    font-family: Georgia, serif;
+    font-size: 17.5px;
+}
+
+.habit-page-field input,
+.habit-page-field textarea,
+.habit-page-field select {
+    display: block;
+    width: 100%;
+    padding: 14px 18px;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    background: rgba(220, 225, 208, 0.3);
+    color: #494c3c;
+    font-family: inherit;
+    font-size: 14.5px;
+    line-height: 1.8;
+    box-sizing: border-box;
+    transition: background 0.2s ease;
+}
+
+.habit-page-field textarea {
+    min-height: 76px;
+    resize: vertical;
+}
+
+.habit-page-field input:hover,
+.habit-page-field textarea:hover,
+.habit-page-field select:hover {
+    background: rgba(220, 225, 208, 0.48);
+}
+
+.habit-page-field input:focus,
+.habit-page-field textarea:focus,
+.habit-page-field select:focus {
+    background: rgba(255, 252, 248, 0.92);
+}
+
+.habit-page-field input::placeholder,
+.habit-page-field textarea::placeholder {
+    color: #a5a191;
+}
+
+.habit-page-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-top: 6px;
+}
+
+.cancel-habit-button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 25px;
+    background: transparent;
+    color: #6b6e5b;
+    font-family: inherit;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.cancel-habit-button:hover {
+    background: rgba(220, 225, 208, 0.35);
+}
+
+/* Saved habits */
+
+.habits-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.habit-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(105, 112, 75, 0.2);
+}
+
+.habit-list-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: rgba(220, 225, 208, 0.55);
+    color: #718264;
+    font-size: 17px;
+}
+
+.habit-list-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.habit-list-content h3 {
+    margin: 1px 0 6px;
+    color: #45482f;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.habit-list-content>p {
+    margin: 0 0 9px;
+    color: #6b6e5b;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.habit-list-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: #858573;
+    font-size: 12.5px;
+}
+
+/* Empty and status states */
+
+.habits-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 24px;
+    text-align: center;
+}
+
+.habits-empty-state>span {
+    margin-bottom: 12px;
+    color: #d9a6a1;
+    font-size: 26px;
+}
+
+.habits-empty-state h3 {
+    margin: 0 0 8px;
+    color: #5d6344;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.habits-empty-state p {
+    max-width: 390px;
+    margin: 0;
+    color: #797b68;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.habits-empty-state .add-habit-page-button {
+    margin-top: 20px;
+}
+
+.habits-status-message {
+    padding: 28px 0;
+    color: #797b68;
+    font-size: 14px;
+}
+
+.habit-page-message {
+    margin-top: 14px;
+    font-size: 14px;
+}
+
+.habit-page-message.error {
+    color: #a56f69;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .habits-page {
+        padding: 12px 18px 60px;
+    }
+
+    .habits-intro h1 {
+        font-size: 32px;
+    }
+
+    .habits-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .habit-page-form-actions {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* =========================================
+   Weekly habit tracker
+========================================= */
+
+.habits-tracker {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* Shared date header */
+
+.habits-tracker-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: minmax(230px, 1fr) 350px 66px;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 14px;
+    background: rgba(250, 249, 245, 0.96);
+    border-bottom: 1px solid rgba(105, 112, 75, 0.18);
+    backdrop-filter: blur(10px);
+}
+
+.tracker-habit-heading span,
+.tracker-count-heading span {
+    color: #969381;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.tracker-days-heading {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    align-items: center;
+    text-align: center;
+}
+
+.tracker-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #969381;
+}
+
+.tracker-day span {
+    font-size: 10.5px;
+    font-weight: 500;
+}
+
+.tracker-day strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    color: #656752;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.tracker-day.is-today strong {
+    background: rgba(217, 166, 161, 0.22);
+    color: #9d6f70;
+}
+
+.tracker-count-heading {
+    text-align: center;
+}
+
+/* Compact habit rows */
+
+.habits-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.habit-list-item {
+    display: grid;
+    grid-template-columns: minmax(230px, 1fr) 350px 66px;
+    align-items: center;
+    gap: 16px;
+    min-height: 82px;
+    padding: 13px 14px;
+    border-bottom: 1px solid rgba(105, 112, 75, 0.15);
+}
+
+.habit-info {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 12px;
+}
+
+.habit-list-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    font-size: 16px;
+}
+
+/* Life-area icon backgrounds and text colours */
+
+.theme-sage .habit-list-marker {
+    background: rgba(220, 225, 208, 0.72);
+    color: #657b59;
+}
+
+.theme-rose .habit-list-marker {
+    background: rgba(243, 227, 226, 0.82);
+    color: #a77b68;
+}
+
+.theme-lavender .habit-list-marker {
+    background: rgba(235, 228, 240, 0.78);
+    color: #857395;
+}
+
+.theme-peach .habit-list-marker {
+    background: rgba(233, 220, 203, 0.76);
+    color: #a48a5f;
+}
+
+.theme-blue .habit-list-marker {
+    background: rgba(223, 232, 230, 0.82);
+    color: #648483;
+}
+
+.theme-pink .habit-list-marker {
+    background: rgba(244, 229, 232, 0.82);
+    color: #a77c88;
+}
+
+.theme-standalone .habit-list-marker {
+    background: rgba(243, 222, 222, 0.72);
+    color: #bd8587;
+}
+
+.habit-list-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.habit-list-content h3 {
+    overflow: hidden;
+    margin: 0 0 3px;
+    color: #45482f;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.habit-list-content>p {
+    overflow: hidden;
+    margin: 0 0 4px;
+    color: #929080;
+    font-size: 11.5px;
+    line-height: 1.45;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.habit-list-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: #898875;
+    font-size: 11px;
+}
+
+/* Seven clickable tracking circles */
+
+.habit-week-circles {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    justify-items: center;
+    align-items: center;
+}
+
+.habit-day-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    padding: 0;
+    border: 1px solid rgba(123, 123, 105, 0.17);
+    border-radius: 50%;
+    background: rgba(224, 224, 213, 0.32);
+    color: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 0.16s ease,
+        border-color 0.16s ease,
+        color 0.16s ease,
+        transform 0.16s ease;
+}
+
+.habit-day-circle:hover:not(:disabled) {
+    border-color: rgba(123, 123, 105, 0.45);
+    transform: scale(1.08);
+}
+
+.habit-day-circle:focus-visible {
+    outline: 2px solid #a77c88;
+    outline-offset: 3px;
+}
+
+.habit-day-circle:disabled {
+    cursor: wait;
+    opacity: 0.75;
+}
+
+/* Completed circle colours follow the associated life area */
+
+.theme-sage .habit-day-circle.completed {
+    border-color: #9aab8c;
+    background: #dce5d5;
+    color: #5e7955;
+}
+
+.theme-rose .habit-day-circle.completed {
+    border-color: #d0a5a0;
+    background: #f1ddda;
+    color: #a36f68;
+}
+
+.theme-lavender .habit-day-circle.completed {
+    border-color: #b7a5c4;
+    background: #e9e0ef;
+    color: #806b91;
+}
+
+.theme-peach .habit-day-circle.completed {
+    border-color: #c9b18c;
+    background: #eee3d0;
+    color: #927747;
+}
+
+.theme-blue .habit-day-circle.completed {
+    border-color: #9db9b5;
+    background: #dce9e6;
+    color: #547d79;
+}
+
+.theme-pink .habit-day-circle.completed {
+    border-color: #d4aab5;
+    background: #f2e0e5;
+    color: #a56f7f;
+}
+
+.theme-standalone .habit-day-circle.completed {
+    border-color: #d6a5a7;
+    background: #f3dfe0;
+    color: #ad7277;
+}
+
+/* Weekly count */
+
+.habit-week-count {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 2px;
+    color: #969381;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.habit-week-count strong {
+    color: #555944;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Responsive tracker */
+
+@media (max-width: 900px) {
+    .habits-page {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+
+    .habits-tracker-header,
+    .habit-list-item {
+        grid-template-columns: minmax(180px, 1fr) 294px 54px;
+        gap: 10px;
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+
+    .habit-day-circle {
+        width: 25px;
+        height: 25px;
+    }
+}
+
+@media (max-width: 700px) {
+    .habits-page {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .habits-tracker {
+        overflow-x: auto;
+        overflow-y: visible;
+        padding-bottom: 8px;
+    }
+
+    .habits-tracker-header,
+    .habit-list-item {
+        min-width: 610px;
+        grid-template-columns: 220px 294px 54px;
+    }
+
+    .habits-tracker-header {
+        top: 0;
+    }
+}
+
+
+/* =========================================
+   Refined Habits overview
+========================================= */
+
+/* Top subtitle and Add Habit button */
+
+.habits-section {
+    padding-top: 12px;
+}
+
+.habits-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.habits-section-heading>p {
+    margin: 0;
+    color: #797b68;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.add-habit-page-button {
+    flex-shrink: 0;
+}
+
+/* Shared tracker header */
+
+.habits-tracker {
+    margin-top: 8px;
+}
+
+.habits-tracker-header,
+.habit-list-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px 48px;
+    align-items: center;
+    column-gap: 14px;
+    padding-right: 10px;
+    padding-left: 10px;
+}
+
+.habits-tracker-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    background: rgba(250, 249, 245, 0.97);
+    border-bottom: 1px solid rgba(105, 112, 75, 0.18);
+    backdrop-filter: blur(10px);
+}
+
+.tracker-habit-heading h2 {
+    margin: 0;
+    color: #5d6344;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.tracker-days-heading {
+    display: grid;
+    grid-template-columns: repeat(7, 34px);
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+}
+
+.tracker-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tracker-day strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 25px;
+    border-radius: 50%;
+    color: #858573;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.tracker-day.is-today strong {
+    background: rgba(217, 166, 161, 0.22);
+    color: #9d6f70;
+}
+
+.tracker-count-heading {
+    text-align: right;
+}
+
+.tracker-count-heading span {
+    color: #969381;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Habit rows */
+
+.habit-list-item {
+    min-height: 94px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(105, 112, 75, 0.16);
+}
+
+.habit-info {
+    gap: 12px;
+}
+
+.habit-list-marker {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+}
+
+.habit-list-content {
+    min-width: 0;
+}
+
+.habit-list-content h3 {
+    overflow: hidden;
+    margin: 0 0 4px;
+    color: #45482f;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Associated goal */
+
+.habit-list-content .habit-goal-title {
+    overflow: hidden;
+    margin: 0 0 3px;
+    color: #777967;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.45;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Optional habit description */
+
+.habit-list-content .habit-description {
+    overflow: hidden;
+    margin: 0 0 4px;
+    color: #929080;
+    font-size: 11.5px;
+    line-height: 1.45;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.habit-list-meta {
+    margin-top: 2px;
+    color: #929080;
+    font-size: 11px;
+}
+
+/* Weekly circles */
+
+.habit-week-circles {
+    display: grid;
+    grid-template-columns: repeat(7, 34px);
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.habit-day-circle {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(123, 123, 105, 0.55);
+    background: transparent;
+    color: #858573;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.habit-day-circle:hover:not(:disabled) {
+    transform: none;
+    border-color: #9a9b83;
+    background: rgba(220, 225, 208, 0.22);
+}
+
+.habit-day-circle.completed {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Completion count */
+
+.habit-week-count {
+    justify-content: flex-end;
+    gap: 2px;
+    font-size: 12px;
+}
+
+.habit-week-count strong {
+    color: #555944;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+
+    .habits-tracker-header,
+    .habit-list-item {
+        grid-template-columns: minmax(0, 1fr) 268px 44px;
+        column-gap: 8px;
+    }
+
+    .habits-page {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+    .habits-page {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .habits-section-heading {
+        align-items: center;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .habits-section-heading>p {
+        font-size: 13px;
+    }
+
+    .add-habit-page-button {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+
+    .habits-tracker {
+        overflow-x: auto;
+        overflow-y: visible;
+        padding-bottom: 8px;
+    }
+
+    .habits-tracker-header,
+    .habit-list-item {
+        min-width: 570px;
+        grid-template-columns: 220px 268px 44px;
+    }
+
+    .habits-tracker-header {
+        top: 0;
+    }
+}
+
+/* =========================================
+   Weekly tracker - final circle refinements
+========================================= */
+
+.habit-day-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    padding: 0;
+
+    border: 1px solid rgba(123, 123, 105, 0.3);
+    border-radius: 50%;
+
+    background: rgba(224, 224, 213, 0.16);
+    color: #777966;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease;
+}
+
+/* Health - sage */
+
+.theme-sage .habit-day-circle:not(.completed) {
+    background: #f0f3ec;
+    border-color: #cbd5c1;
+    color: #718267;
+}
+
+.theme-sage .habit-day-circle.completed {
+    background: #c5d4b9;
+    border-color: #a3b695;
+    color: #526b47;
+}
+
+/* Career - peach */
+
+.theme-peach .habit-day-circle:not(.completed) {
+    background: #f6f0e7;
+    border-color: #e0d1b9;
+    color: #a48a66;
+}
+
+.theme-peach .habit-day-circle.completed {
+    background: #e8d4b3;
+    border-color: #cfb58d;
+    color: #80663f;
+}
+
+/* Personal growth - lavender */
+
+.theme-lavender .habit-day-circle:not(.completed) {
+    background: #f2edf5;
+    border-color: #d8c9e0;
+    color: #8d789b;
+}
+
+.theme-lavender .habit-day-circle.completed {
+    background: #d9c8e5;
+    border-color: #bda9cb;
+    color: #705881;
+}
+
+/* Relationships - rose */
+
+.theme-rose .habit-day-circle:not(.completed) {
+    background: #f7eeee;
+    border-color: #e6cdcb;
+    color: #a77b78;
+}
+
+.theme-rose .habit-day-circle.completed {
+    background: #e9c9c7;
+    border-color: #d4aaa6;
+    color: #945e5b;
+}
+
+/* Finance - blue */
+
+.theme-blue .habit-day-circle:not(.completed) {
+    background: #edf3f2;
+    border-color: #c8dcd8;
+    color: #648783;
+}
+
+.theme-blue .habit-day-circle.completed {
+    background: #c5dcd7;
+    border-color: #a1c2bb;
+    color: #4f7771;
+}
+
+/* Experiences - pink */
+
+.theme-pink .habit-day-circle:not(.completed) {
+    background: #f7eff1;
+    border-color: #e8cfd6;
+    color: #a77c88;
+}
+
+.theme-pink .habit-day-circle.completed {
+    background: #ebcbd5;
+    border-color: #d6aab8;
+    color: #915d6e;
+}
+
+/* Standalone habits - neutral dusty pink */
+
+.theme-standalone .habit-day-circle:not(.completed) {
+    background: #f8eff0;
+    border-color: #e8d0d2;
+    color: #ae7d82;
+}
+
+.theme-standalone .habit-day-circle.completed {
+    background: #eacbd0;
+    border-color: #d7a9af;
+    color: #925e66;
+}
+
+/* Hover and focus */
+
+.habit-day-circle:hover:not(:disabled) {
+    filter: brightness(0.96);
+    transform: none;
+}
+
+.habit-day-circle:focus-visible {
+    outline: 2px solid #a77c88;
+    outline-offset: 3px;
+}
+
+.habits-section-heading>p {
+    color: #656951;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    line-height: 1.7;
+}

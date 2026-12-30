@@ -154,7 +154,11 @@ function Goals() {
             ...goalForm,
             habits: [
                 ...goalForm.habits,
-                { name: '', description: '' },
+                {
+                    name: '',
+                    description: '',
+                    frequency_target: 7,
+                },
             ],
         });
     };
@@ -186,7 +190,11 @@ function Goals() {
             description: goal.description || '',
             why_it_matters: goal.why_it_matters || '',
             action_plan: goal.action_plan || '',
-            habits: goal.habits || [],
+            habits: (goal.habits || []).map((habit) => ({
+                ...habit,
+                description: habit.description || '',
+                frequency_target: habit.frequency_target ?? 7,
+            })),
         });
 
         setEditingGoal(goal);
@@ -485,6 +493,27 @@ function Goals() {
                                             />
                                         </div>
 
+                                        <div className="goal-form-field">
+                                            <label htmlFor={`habit-frequency-${index}`}>
+                                                How often would you like to do this?
+                                            </label>
+
+                                            <select
+                                                id={`habit-frequency-${index}`}
+                                                name="frequency_target"
+                                                value={habit.frequency_target ?? 7}
+                                                onChange={(event) => handleHabitChange(index, event)}
+                                            >
+                                                <option value={7}>Daily</option>
+                                                <option value={6}>6 times a week</option>
+                                                <option value={5}>5 times a week</option>
+                                                <option value={4}>4 times a week</option>
+                                                <option value={3}>3 times a week</option>
+                                                <option value={2}>2 times a week</option>
+                                                <option value={1}>Once a week</option>
+                                            </select>
+                                        </div>
+
                                     </div>
                                 ))}
 
@@ -662,10 +691,10 @@ function Goals() {
             <section className="goals-intro">
                 <p className="goals-eyebrow">GROW AT YOUR OWN PACE</p>
 
-                <h1>A life you're building.</h1>
+                <h1>Set goals for the life you want to build.</h1>
 
                 <p>
-                    Explore the different areas of your life and decide what you'd like to work towards.
+                    Choose the areas of your life you want to focus on, and create meaningful goals for each one.
                 </p>
             </section>
 

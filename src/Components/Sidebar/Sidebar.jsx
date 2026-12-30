@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
+import evoluneLogo from '../Assests/evolune-logo.png';
 
 const navigation = [
   { label: 'Home', path: '/', icon: '⌂', end: true },
@@ -18,7 +19,14 @@ function Sidebar({ user, onLogout }) {
   return (
     <aside className={`sidebar${isCollapsed ? ' sidebar--collapsed' : ''}`}>
       <div className="sidebar-top">
-        <Link to="/" className="sidebar-brand">Evolune <span>✿</span></Link>
+        <Link to="/" className="sidebar-brand">
+          Evolune
+          <img
+            src={evoluneLogo}
+            alt=""
+            className="sidebar-brand-icon"
+          />
+        </Link>
         <button
           type="button"
           className="sidebar-toggle"

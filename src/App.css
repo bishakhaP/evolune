@@ -616,3 +616,14 @@
     grid-template-columns: 1fr;
   }
 }
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-brand-icon {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
